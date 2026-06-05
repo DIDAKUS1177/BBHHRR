@@ -1,0 +1,12 @@
+name: bhr-app-final
+title: HyR
+username: diegohernade3216291861
+account: diegohernade3216291861
+server: shinyapps.io
+hostUrl: https://api.shinyapps.io/v1
+appId: 14894977
+bundleId: 10858702
+url: https://diegohernade3216291861.shinyapps.io/bhr-app-final/
+version: 1
+asMultiple: FALSE
+asStatic: FALSE

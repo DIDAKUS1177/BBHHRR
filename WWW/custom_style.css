@@ -1,0 +1,283 @@
+/* =================================================================
+  custom_style.css (Versión 6.0 - Profesional y Refinada)
+  Descripción: CSS de alto impacto para "Business & Human Rights".
+  Esta versión mejora la estética visual con sombras modernas,
+  transiciones fluidas y un sistema de diseño consistente,
+  manteniendo la estructura no invasiva del layout de Shiny.
+  ================================================================= */
+
+/* --- 1. Variables de Tema y Sistema de Diseño --- */
+:root {
+  /* Paleta Primaria (Se mantiene la identidad de marca) */
+  --hyr-primary-color: #01728F;
+  --hyr-primary-darker: #015C73;
+  --hyr-secondary-color: #003366;
+
+  /* Paleta de Fondos y Contenido */
+  --hyr-bg-body: #F4F7F9;
+  --hyr-bg-content: #FFFFFF;
+  --hyr-bg-hover: #eef5f9;
+  --hyr-bg-navbar: #FFFFFF;
+
+  /* Paleta de Textos */
+  --hyr-text-light: #FFFFFF;
+  --hyr-text-dark: #212529;
+  --hyr-text-headings: var(--hyr-secondary-color);
+  --hyr-text-muted: #5a7a94;
+
+  /* Paleta de Bordes y Foco */
+  --hyr-border-color: #dee2e6;
+  --hyr-focus-ring: rgba(1, 114, 143, 0.25); /* Sombra de foco más suave */
+
+  /* NUEVO: Variables del Sistema de Diseño */
+  --hyr-border-radius: 8px; /* Radio de borde consistente */
+  --hyr-transition-speed: 0.3s; /* Velocidad de transición unificada */
+  --hyr-shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.04); /* Sombra pequeña para elementos sutiles */
+  --hyr-shadow-md: 0 4px 10px rgba(0, 0, 0, 0.08); /* Sombra media para paneles y botones */
+  --hyr-shadow-lg: 0 15px 35px rgba(0, 0, 0, 0.1), 0 5px 15px rgba(0, 0, 0, 0.07); /* Sombra grande y profesional */
+}
+
+/* --- 2. Estilos Generales y Tipografía --- */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
+
+body {
+  background-color: var(--hyr-bg-body);
+  color: var(--hyr-text-dark);
+  font-family: 'Roboto', sans-serif;
+  line-height: 1.6;
+  font-size: 15px; /* Aumento ligero para mejorar legibilidad */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--hyr-text-headings);
+  font-weight: 700;
+  letter-spacing: -0.5px; /* Detalle tipográfico para mayor claridad */
+}
+
+/* --- 3. Página de Login (shinymanager) --- */
+body.auth-page {
+  /* Gradiente más sutil y diagonal para un look moderno */
+  background-image: linear-gradient(135deg, rgba(1, 82, 115, 0.7), rgba(0, 51, 102, 0.8)), url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=2070&auto=format&fit=crop');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.login-logo img {
+  max-width: 200px;
+  margin-bottom: 20px;
+  opacity: 0.95;
+}
+
+.shinymanager-login-container {
+  background-color: var(--hyr-bg-content);
+  padding: 40px; /* Más espaciado interno */
+  border-radius: var(--hyr-border-radius);
+  box-shadow: var(--hyr-shadow-lg); /* Sombra moderna y en capas */
+  max-width: 400px;
+  width: 100%;
+  border-top: 5px solid var(--hyr-primary-color);
+  animation: popIn 0.5s ease-in-out;
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.shinymanager-login-container .form-group input {
+  border-radius: var(--hyr-border-radius);
+  border: 1px solid var(--hyr-border-color);
+  padding: 12px 16px;
+  transition: border-color var(--hyr-transition-speed) ease-in-out, box-shadow var(--hyr-transition-speed) ease-in-out;
+}
+
+.shinymanager-login-container .form-group input:focus {
+  border-color: var(--hyr-primary-color);
+  box-shadow: 0 0 0 0.2rem var(--hyr-focus-ring);
+}
+
+.shinymanager-login-container .btn-primary {
+  background: var(--hyr-primary-color);
+  border: none;
+  padding: 12px;
+  font-weight: 700;
+  border-radius: var(--hyr-border-radius);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  box-shadow: var(--hyr-shadow-sm);
+  transition: background-color var(--hyr-transition-speed) ease-in-out, transform var(--hyr-transition-speed) ease-in-out, box-shadow var(--hyr-transition-speed) ease-in-out;
+}
+
+.shinymanager-login-container .btn-primary:hover {
+  background: var(--hyr-primary-darker);
+  transform: translateY(-3px); /* Efecto de elevación más pronunciado */
+  box-shadow: var(--hyr-shadow-md);
+}
+
+/* --- 4. Layout de la Aplicación y Paneles --- */
+.navbar-default {
+  background-color: var(--hyr-bg-navbar) !important;
+  border-bottom: 1px solid var(--hyr-border-color) !important;
+  box-shadow: var(--hyr-shadow-md); /* Sombra consistente */
+}
+
+.navbar-default .navbar-brand {
+  color: var(--hyr-secondary-color) !important;
+  font-weight: 700;
+  font-size: 1.5em;
+}
+
+.navbar-default .navbar-nav > li > a {
+  color: var(--hyr-text-muted) !important;
+  font-weight: 500;
+  padding: 15px 20px; /* Mejor espaciado */
+  transition: color var(--hyr-transition-speed) ease-in-out, background-color var(--hyr-transition-speed) ease-in-out;
+}
+
+.navbar-default .navbar-nav > li > a:hover {
+  color: var(--hyr-primary-color) !important;
+  background-color: var(--hyr-bg-hover) !important;
+}
+
+.navbar-default .navbar-nav > .active > a,
+.navbar-default .navbar-nav > .active > a:hover,
+.navbar-default .navbar-nav > .active > a:focus {
+  color: var(--hyr-text-light) !important;
+  background-color: var(--hyr-primary-color) !important;
+  border-radius: var(--hyr-border-radius);
+  transform: translateY(0); /* Se quita el translate para evitar movimiento en el estado activo */
+  box-shadow: 0 4px 12px rgba(1, 114, 143, 0.4);
+}
+
+.module-title-panel {
+  background-color: var(--hyr-bg-content);
+  border-left: 5px solid var(--hyr-primary-color);
+  margin-bottom: 25px;
+  padding: 20px 25px;
+  border-radius: var(--hyr-border-radius);
+  border: 1px solid var(--hyr-border-color);
+  border-left-width: 5px;
+  box-shadow: var(--hyr-shadow-sm);
+}
+
+.module-title-panel h3 {
+  padding: 0;
+  margin: 0;
+  color: var(--hyr-secondary-color);
+  font-weight: 700;
+}
+
+.well {
+  background-color: var(--hyr-bg-content);
+  border: 1px solid var(--hyr-border-color);
+  border-radius: var(--hyr-border-radius);
+  box-shadow: var(--hyr-shadow-md);
+}
+
+/* --- 5. Estilos para Tablas (DataTables) --- */
+.dataTables_wrapper {
+  background-color: var(--hyr-bg-content);
+  border-radius: var(--hyr-border-radius);
+  border: 1px solid var(--hyr-border-color);
+  box-shadow: var(--hyr-shadow-md);
+  overflow-x: auto;
+  padding: 10px; /* Un poco de padding interno para que la tabla respire */
+}
+
+table.dataTable thead th {
+  background-color: var(--hyr-primary-color) !important;
+  color: var(--hyr-text-light) !important;
+  border-bottom: 2px solid var(--hyr-primary-darker) !important;
+  font-weight: 700;
+  white-space: nowrap;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 0.9em;
+}
+
+table.dataTable tbody tr {
+  transition: background-color var(--hyr-transition-speed) ease-in-out;
+}
+
+table.dataTable tbody tr:hover {
+  background-color: var(--hyr-bg-hover) !important;
+  cursor: pointer;
+}
+
+table.dataTable tbody td {
+  border-bottom: 1px solid #f1f5f8;
+  vertical-align: middle;
+  padding: 12px 10px; /* Mayor padding vertical para mejor lectura */
+}
+
+/* --- 6. Pie de Página --- */
+.custom-footer {
+  background-color: var(--hyr-secondary-color); /* Usando el azul oscuro para más contraste y elegancia */
+  color: rgba(255, 255, 255, 0.9);
+  padding: 30px 0;
+  margin-top: 50px;
+  width: 100%;
+  border-top: 4px solid var(--hyr-primary-color); /* El acento teal se mantiene */
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 25px;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.footer-logo img {
+  height: 40px;
+  width: auto;
+  filter: brightness(0) invert(1);
+  opacity: 0.9;
+  transition: transform var(--hyr-transition-speed) ease-in-out, opacity var(--hyr-transition-speed) ease-in-out;
+}
+
+.footer-logo img:hover {
+  transform: scale(1.05);
+  opacity: 1;
+}
+
+.footer-link a {
+  color: var(--hyr-text-light);
+  text-decoration: none;
+  font-weight: 500;
+  position: relative;
+  padding-bottom: 5px;
+}
+
+.footer-link a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: 0;
+  left: 50%; /* La animación empieza desde el centro */
+  transform: translateX(-50%);
+  background-color: var(--hyr-text-light);
+  transition: width var(--hyr-transition-speed) ease-in-out;
+  opacity: 0.8;
+}
+
+.footer-link a:hover::after {
+  width: 100%;
+}
+
+.footer-credits {
+  color: rgba(250, 250, 250, 0.7);
+  font-size: 0.9em;
+  text-align: right;
+}
